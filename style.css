@@ -1,0 +1,54 @@
+:root{--bg:#ffffff;--glow:#fff;--ink:#3a0d10;--red:#c40d18;--line:#d9d4d0;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17080a;--glow:#4a1a18;--ink:#fff1ea;--red:#ff4a50;--line:#4b2a2d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17080a;--glow:#4a1a18;--ink:#fff1ea;--red:#ff4a50;--line:#4b2a2d;color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(circle at 50% 42%,var(--glow),var(--bg) 70%);color:var(--ink);font:400 16px Outfit,sans-serif;display:flex;flex-direction:column}
+.big{position:absolute;left:-.05em;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;font-size:min(22vw,19vh);color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none}
+header{text-align:center;padding:14px;position:relative}
+h1{font:400 clamp(2.4rem,9vw,4.5rem)/1.1 Lobster,cursive;color:var(--red);margin:0}
+header p{margin:4px 0}
+#scene{flex:1;min-height:0;position:relative;touch-action:none;cursor:grab}
+canvas{display:block;position:absolute}
+footer{padding:12px 16px 18px;text-align:center;position:relative}
+.row{display:flex;gap:8px;max-width:440px;margin:auto}
+input,button{font:inherit;border-radius:99px;border:1px solid var(--line);padding:11px 18px}
+input{flex:1;min-width:0;background:var(--bg);color:var(--ink)}
+button{background:#c40d18;color:#fff;border:0;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid #e8a21c}
+#msg{min-height:1.4em;margin:8px 0 0}
+#wishes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.w{position:absolute;left:0;top:0;padding:3px 9px;border-radius:8px;background:#c40d18;color:#fff;font-weight:600;font-size:.75rem;white-space:nowrap;border:1px solid #ffc24b}
+#theme{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:3;padding:6px 12px;font-size:.8rem}
+#intro{position:fixed;inset:0;z-index:5;background:#fff;transition:background .4s;overflow:hidden}
+#drag{position:absolute;inset:0;transition:transform 2.6s cubic-bezier(.7,0,.3,1)}
+#drag::before{content:"";position:absolute;top:0;bottom:0;right:calc(100% - 2px);width:100vw;background:#bd020d}
+#drag img{position:absolute;left:0;top:0;height:100%}
+#go,#pick{position:absolute;left:50%;translate:-50%;white-space:nowrap}
+#go{bottom:7%;box-shadow:0 8px 30px #c40d1877}
+#pick{bottom:1%;background:#3a0d10;font-size:.8rem;padding:6px 14px}
+#intro.open{background:transparent;pointer-events:none}
+.open #drag{transform:translateX(200vw)}
+.open button{display:none}
+#rock{position:absolute;left:8px;bottom:8px;width:clamp(96px,22vw,210px);aspect-ratio:1;object-fit:cover;object-position:50% 35%;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 28px #c40d1888;pointer-events:none;transform-origin:50% 90%}
+
+/* Nuit de Noël au Bénin */
+:root,:root[data-theme]{--bg:#06102a;--ink:#fff8ea;--red:#fcd116;--line:#ffffff40;color-scheme:dark}
+body{background:linear-gradient(#06102acc,#06102a55 45%,#06102aee),url(img/village.jpg) center bottom/cover,#06102a}
+:root[data-theme=light] body{background:linear-gradient(#06102a99,#06102a22 45%,#06102aee),url(img/aurore.jpg) center/cover,#06102a}
+.flag{position:fixed;z-index:4;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#008751 40%,#fcd116 40% 70%,#e8112d 70%)}
+header{padding:52px 12px 6px;text-shadow:0 2px 12px #000}
+header p img{height:44px;vertical-align:middle;margin-right:8px;filter:drop-shadow(0 0 8px #fcd11699)}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#lune{position:absolute;right:4%;top:9%;width:clamp(90px,16vw,210px);clip-path:circle(41% at 49% 49%)}
+#vol{position:absolute;top:14%;left:0;width:clamp(220px,34vw,460px);mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 65%,#0000);mask:radial-gradient(closest-side,#000 65%,#0000);animation:vol 18s linear infinite}
+@keyframes vol{from{transform:translate(110vw,12vh) scale(1.1)}to{transform:translate(-120%,-10vh) scale(.6)}}
+header,#scene,footer{z-index:1}
+#guide{position:absolute;left:0;bottom:0;height:clamp(130px,30vh,270px);pointer-events:none}
+#rock{left:auto;right:10px;border-color:#fcd116}
+#merci{position:fixed;right:12px;bottom:110px;z-index:4;width:180px;border-radius:24px;border:4px solid #fcd116;box-shadow:0 12px 40px #0009;transform:translateY(20px) scale(.8);opacity:0;pointer-events:none;transition:.5s cubic-bezier(.3,1.5,.5,1)}
+#merci.on{opacity:1;transform:none}
+footer{background:linear-gradient(#0000,#06102ae6 35%)}
+input{background:#06102ad9}
+button{background:#e8112d}
+@media(max-width:600px){#guide{height:120px}#lune{top:7%}}
+@media(prefers-reduced-motion:reduce){#vol{display:none}}

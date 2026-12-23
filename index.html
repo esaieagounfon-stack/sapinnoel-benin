@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le sapin aux vœux</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Outfit:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<div id="sky" aria-hidden="true"><img id="lune" src="img/lune.jpg" alt=""><img id="vol" src="img/traineau.jpg" alt=""></div>
+<button id="theme"></button>
+<header><h1>Joyeux Noël</h1><p><img src="img/benin.png" alt="Carte du Bénin aux couleurs du drapeau">Depuis le Bénin, accroche ton vœu au sapin.</p></header>
+<div id="scene"><div id="wishes" aria-hidden="true"></div><img id="guide" src="img/guide.webp" alt=""><img id="rock" src="img/rock.jpg" alt="Père Noël rockeur"></div>
+<div id="intro"><div id="drag"><img src="img/rideau.jpg" alt="Le Père Noël tire un grand rideau rouge"></div>
+<button id="go">Tirer le rideau</button><button id="pick" hidden>Choisir la chanson</button><input type="file" id="file" accept="audio/*,video/*" hidden></div>
+<audio id="song" src="musique.mp3" loop preload="auto"></audio>
+<img id="merci" src="img/merci.jpg" alt="Le Père Noël reçoit ton vœu">
+<footer>
+<div class="row"><input id="v" maxlength="80" placeholder="Mon vœu pour 2027" aria-label="Ton vœu"><button id="b">Accrocher</button></div>
+<p id="msg" aria-live="polite">Fais glisser pour tourner. Touche une boule pour lire son vœu.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
